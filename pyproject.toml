@@ -1,0 +1,46 @@
+[project]
+name = "worldpop-download"
+version = "0.1.0"
+description = "Fetch WorldPop population estimates for a city, a lon/lat bounding box, or a point."
+authors = [
+    { name = "QHS2020", email = "18337736+QHS2020@users.noreply.github.com" },
+]
+license = "MIT"
+requires-python = ">=3.11"
+dependencies = [
+    "click>=8.1",
+    "httpx>=0.27",
+    "pydantic>=2.7",
+    "shapely>=2.0",
+]
+
+[project.scripts]
+wpop = "worldpop_download.cli:cli"
+
+[project.urls]
+Repository = "https://github.com/QHS2020/skill_WorldPopulationDownload"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/worldpop_download"]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.2",
+    "respx>=0.21",
+    "ruff>=0.5",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
